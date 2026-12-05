@@ -1,5 +1,6 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 import { Reveal } from '../lib/Reveal'
+import { CountText, CountUp } from '../lib/CountUp'
 
 export function Section({
   id,
@@ -24,7 +25,10 @@ export function Section({
     >
       <div className="mx-auto max-w-6xl">
         <Reveal className="mb-12 max-w-2xl md:mb-16">
-          <p className="mb-3 text-sm font-medium text-muted">{eyebrow}</p>
+          <p className="mb-3 inline-flex items-center gap-2 text-sm font-medium text-muted">
+            <span className="float inline-block size-1.5 rounded-full bg-ink" style={{ ['--float' as string]: '-3px', ['--dur' as string]: '2.4s' }} aria-hidden="true" />
+            {eyebrow}
+          </p>
           <h2
             id={`${id}-title`}
             className="font-display text-[34px] leading-[1.05] font-semibold tracking-[-0.02em] text-ink md:text-5xl"
@@ -226,7 +230,7 @@ export function PlayStoreButton({ href, dark = false, label }: { href: string; d
   )
 }
 
-/** "★ 4.4 · 100K+ downloads on Google Play" — values come from portfolio.ts. */
+/** "★ 4.4 · 100K+ downloads" — values come from portfolio.ts. */
 export function PlayRating({
   rating,
   className = '',
@@ -241,12 +245,12 @@ export function PlayRating({
     >
       <span className="inline-flex items-center gap-1 font-semibold text-ink">
         <Icon name="star" className="size-4" />
-        {rating.stars.toFixed(1)}
+        <CountUp value={rating.stars} decimals={1} />
       </span>
       <span aria-hidden="true" className="text-[#c4c4c4]">·</span>
-      <span>{rating.downloads} downloads</span>
-      <span aria-hidden="true" className="text-[#c4c4c4]">·</span>
-      <span className="text-muted">Google Play</span>
+      <span>
+        <CountText text={rating.downloads} /> downloads
+      </span>
     </p>
   )
 }

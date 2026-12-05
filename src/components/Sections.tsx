@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { contact, experience, profile, projects, showreel, skills, socials, type Video } from '../data/portfolio'
 import { asset } from '../lib/media'
+import { CountText } from '../lib/CountUp'
 import { Reveal } from '../lib/Reveal'
 import { navLinks } from './Header'
 import { ScreenshotGrid, VideoCard, VideoPlayer } from './media'
@@ -18,7 +19,7 @@ export function About() {
     <Section id="about" eyebrow="About me" title="Gameplay you can feel, motion that tells you what happened." tone="mist">
       <div className="grid items-start gap-10 md:grid-cols-12 md:gap-16">
         <Reveal className="md:col-span-5">
-          <div className="aspect-[4/5] overflow-hidden rounded-[28px] border border-line bg-white">
+          <div className="float aspect-[4/5] overflow-hidden rounded-[28px] border border-line bg-white" style={{ ['--float' as string]: '-8px', ['--dur' as string]: '9s' }}>
             {profile.photo ? (
               <img src={asset(profile.photo)} alt={profile.name} className="h-full w-full object-cover" />
             ) : (
@@ -43,9 +44,11 @@ export function About() {
           </p>
           <dl className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-line bg-line pt-0 sm:grid-cols-3">
             {facts.map((f) => (
-              <div key={f.v} className="bg-white px-5 py-5">
+              <div key={f.v} className="group bg-white px-5 py-5 transition duration-300 hover:bg-mist">
                 <dt className="sr-only">{f.v}</dt>
-                <dd className="font-display text-3xl font-semibold tracking-tight text-ink">{f.k}</dd>
+                <dd className="font-display text-3xl font-semibold tracking-tight text-ink transition duration-300 group-hover:-translate-y-0.5">
+                  <CountText text={f.k} />
+                </dd>
                 <dd className="mt-1 text-sm text-muted">{f.v}</dd>
               </div>
             ))}
@@ -144,10 +147,15 @@ export function Skills() {
         {skills.map((g, i) => (
           <Reveal key={g.group} delay={i * 80} className="border-t border-ink pt-6">
             <h3 className="font-display text-xl font-semibold text-ink">{g.group}</h3>
-            <ul className="mt-5 space-y-3">
-              {g.items.map((s) => (
-                <li key={s} className="flex items-center justify-between border-b border-line pb-3 text-body">
+            <ul className="stagger mt-5 space-y-3">
+              {g.items.map((s, j) => (
+                <li
+                  key={s}
+                  style={{ ['--i' as string]: j }}
+                  className="group flex items-center justify-between border-b border-line pb-3 text-body transition-colors hover:text-ink"
+                >
                   {s}
+                  <span className="size-1.5 rounded-full bg-ink opacity-0 transition group-hover:opacity-100" aria-hidden="true" />
                 </li>
               ))}
             </ul>
@@ -204,8 +212,19 @@ export function Contact() {
   const light =
     'inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 text-[15px] font-medium transition whitespace-nowrap'
   return (
-    <section id="contact" aria-labelledby="contact-title" className="bg-ink px-5 py-24 text-white sm:px-8 md:py-32">
-      <Reveal className="mx-auto max-w-4xl text-center">
+    <section id="contact" aria-labelledby="contact-title" className="relative overflow-hidden bg-ink px-5 py-24 text-white sm:px-8 md:py-32">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <div className="float absolute top-[14%] left-[8%]" style={{ ['--float' as string]: '-16px', ['--dur' as string]: '9s' }}>
+          <div className="size-24 rounded-full border border-white/10 md:size-36" />
+        </div>
+        <div className="float absolute right-[10%] bottom-[16%]" style={{ ['--float' as string]: '-12px', ['--dur' as string]: '7s', ['--delay' as string]: '-2s' }}>
+          <div className="size-5 rotate-45 rounded-[3px] bg-white/10" />
+        </div>
+        <div className="float absolute top-[22%] right-[22%] hidden md:block" style={{ ['--float' as string]: '-8px', ['--dur' as string]: '5s', ['--delay' as string]: '-1s' }}>
+          <div className="size-2.5 rounded-full bg-white/25" />
+        </div>
+      </div>
+      <Reveal className="relative mx-auto max-w-4xl text-center">
         <p className="mb-4 text-sm font-medium text-white/60">Contact</p>
         <h2 id="contact-title" className="font-display text-[clamp(38px,6.4vw,72px)] leading-[1.03] font-semibold tracking-[-0.03em]">
           Let’s Create Something Amazing.

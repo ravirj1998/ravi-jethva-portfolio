@@ -1,21 +1,23 @@
+import type React from 'react'
 import { profile } from '../data/portfolio'
 import { Icon, btnPrimary, btnSecondary } from './ui'
 
 export function Hero() {
   return (
-    <section id="top" className="relative px-5 pt-28 pb-16 sm:px-8 md:pt-36 md:pb-24">
-      <div className="mx-auto max-w-6xl text-center">
-        <p className="mx-auto inline-flex max-w-full items-center gap-2 rounded-2xl border sm:rounded-full border-line px-4 py-1.5 text-[13px] font-medium text-body">
+    <section id="top" className="relative overflow-hidden px-5 pt-28 pb-16 sm:px-8 md:pt-36 md:pb-24">
+      <FloatingShapes />
+      <div className="relative mx-auto max-w-6xl text-center">
+        <p style={{ animationDelay: '0ms' }} className="hero-in mx-auto inline-flex max-w-full items-center gap-2 rounded-2xl border sm:rounded-full border-line px-4 py-1.5 text-[13px] font-medium text-body">
           <span className="size-1.5 shrink-0 rounded-full bg-ink" aria-hidden="true" />
           <span>{profile.title}</span>
         </p>
-        <h1 className="mx-auto mt-7 max-w-4xl font-display text-[clamp(40px,7.2vw,84px)] leading-[1.02] font-semibold tracking-[-0.035em] text-ink">
+        <h1 style={{ animationDelay: '120ms' }} className="hero-in mx-auto mt-7 max-w-4xl font-display text-[clamp(40px,7.2vw,84px)] leading-[1.02] font-semibold tracking-[-0.035em] text-ink">
           {profile.heroHeading}
         </h1>
-        <p className="mx-auto mt-6 max-w-2xl text-[17px] leading-relaxed text-body md:text-lg">
+        <p style={{ animationDelay: '240ms' }} className="hero-in mx-auto mt-6 max-w-2xl text-[17px] leading-relaxed text-body md:text-lg">
           {profile.heroText}
         </p>
-        <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
+        <div style={{ animationDelay: '360ms' }} className="hero-in mt-9 flex flex-wrap items-center justify-center gap-3">
           <a href="#work" className={btnPrimary}>
             View My Work
             <Icon name="down" />
@@ -26,8 +28,8 @@ export function Hero() {
         </div>
       </div>
 
-      <figure className="mx-auto mt-14 max-w-5xl md:mt-20">
-        <div className="overflow-hidden rounded-[28px] border border-line bg-mist">
+      <figure style={{ animationDelay: '500ms' }} className="hero-in relative mx-auto mt-14 max-w-5xl md:mt-20">
+        <div className="float overflow-hidden rounded-[28px] border border-line bg-mist" style={{ ['--float' as string]: '-6px', ['--dur' as string]: '8s' }}>
           <BounceVisual />
         </div>
         <figcaption className="mt-3 flex flex-wrap justify-center gap-x-5 gap-y-1 text-[13px] text-muted">
@@ -39,6 +41,37 @@ export function Hero() {
         </figcaption>
       </figure>
     </section>
+  )
+}
+
+/** Soft keyframe-style shapes drifting behind the hero text. */
+function FloatingShapes() {
+  const v = (vars: Record<string, string>) => vars as React.CSSProperties
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+      {/* keyframe diamond, top left */}
+      <div className="float absolute top-[22%] left-[7%] hidden sm:block" style={v({ '--dur': '7s', '--float': '-14px' })}>
+        <div className="size-5 rotate-45 rounded-[3px] bg-ink/10" />
+      </div>
+      {/* ring, top right */}
+      <div className="float absolute top-[16%] right-[8%]" style={v({ '--dur': '9s', '--delay': '-2s', '--float': '-18px' })}>
+        <div className="size-14 rounded-full border border-[#dedede] md:size-20" />
+      </div>
+      {/* small dot, left middle */}
+      <div className="float absolute top-[48%] left-[14%] hidden md:block" style={v({ '--dur': '5s', '--delay': '-1s', '--float': '-10px' })}>
+        <div className="size-2.5 rounded-full bg-ink/20" />
+      </div>
+      {/* outlined diamond, right middle */}
+      <div className="float absolute top-[46%] right-[15%] hidden md:block" style={v({ '--dur': '8s', '--delay': '-3s', '--float': '-12px' })}>
+        <div className="spin-slow size-6" style={v({ '--dur': '40s' })}>
+          <div className="size-6 rotate-45 rounded-[4px] border border-ink/20" />
+        </div>
+      </div>
+      {/* plus, bottom left */}
+      <div className="float absolute top-[8%] left-[38%] hidden lg:block" style={v({ '--dur': '10s', '--delay': '-4s', '--float': '-8px' })}>
+        <svg viewBox="0 0 16 16" className="size-4 text-ink/20"><path d="M8 1v14M1 8h14" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
+      </div>
+    </div>
   )
 }
 

@@ -169,3 +169,64 @@ h3 {
     opacity: 1;
   }
 }
+
+/* ───────── Floating + entrance + stagger animations ───────── */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(var(--float, -10px));
+  }
+}
+.float {
+  animation: float var(--dur, 6s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.spin-slow {
+  animation: spin-slow var(--dur, 30s) linear infinite;
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.hero-in {
+  animation: fade-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.reveal .stagger > * {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s ease;
+  transition-delay: calc(var(--i, 0) * 60ms + 150ms);
+}
+.reveal.is-in .stagger > * {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float,
+  .spin-slow,
+  .hero-in {
+    animation: none;
+  }
+  .reveal .stagger > * {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

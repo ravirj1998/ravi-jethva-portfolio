@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { projects, type Project, type Video } from '../data/portfolio'
 import { asset } from '../lib/media'
+import { CountText, CountUp } from '../lib/CountUp'
 import { Reveal } from '../lib/Reveal'
 import { ScreenshotGrid, VideoCard, VideoPlayer, useShape } from './media'
 import { CloseButton, Icon, Modal, Placeholder, PlayRating, PlayStoreButton, Section, btnPrimary } from './ui'
@@ -78,11 +79,13 @@ function LandscapePreview({ project: p }: { project: Project }) {
     ) : null
   return (
     <div className="mx-auto max-w-xl">
-      {frame(a, 'transition duration-500 group-hover:-translate-y-1')}
+      <div className="float" style={{ ['--float' as string]: '-8px', ['--dur' as string]: '7s' }}>
+        {frame(a, 'transition duration-500 group-hover:-translate-y-1')}
+      </div>
       {(b || c) && (
         <div className="mt-3 grid grid-cols-2 gap-3 sm:mt-4 sm:gap-4">
-          {frame(b)}
-          {frame(c)}
+          <div className="float" style={{ ['--float' as string]: '-6px', ['--dur' as string]: '6s', ['--delay' as string]: '-1.5s' }}>{frame(b)}</div>
+          <div className="float" style={{ ['--float' as string]: '-6px', ['--dur' as string]: '6.5s', ['--delay' as string]: '-3s' }}>{frame(c)}</div>
         </div>
       )}
     </div>
@@ -112,12 +115,17 @@ function ProjectRow({ project: p, flip, onOpen }: { project: Project; flip: bool
                 key={i}
                 className={`transition duration-500 ${i === 1 ? '-translate-y-4 group-hover:-translate-y-6' : 'group-hover:-translate-y-1'}`}
               >
-                <PhoneShot src={s.src} caption={s.caption} path={s.suggestedPath} />
+                <div
+                  className="float"
+                  style={{ ['--float' as string]: '-8px', ['--dur' as string]: `${6 + i}s`, ['--delay' as string]: `${-i * 1.3}s` }}
+                >
+                  <PhoneShot src={s.src} caption={s.caption} path={s.suggestedPath} />
+                </div>
               </div>
             ))}
           </div>
         )}
-        <div className="absolute -bottom-6 left-6 sm:left-10">
+        <div className="float absolute -bottom-6 left-6 sm:left-10" style={{ ['--float' as string]: '-5px', ['--dur' as string]: '5s' }}>
           <Cover project={p} />
         </div>
       </button>
@@ -131,9 +139,9 @@ function ProjectRow({ project: p, flip, onOpen }: { project: Project; flip: bool
         </h3>
         {p.rating && <PlayRating rating={p.rating} className="mt-3" />}
         <p className="mt-4 text-body">{p.description}</p>
-        <ul className="mt-5 flex flex-wrap gap-2" aria-label="Showcase highlights">
-          {p.highlights.map((h) => (
-            <li key={h} className="rounded-full border border-line px-3 py-1 text-[13px] text-body">
+        <ul className="stagger mt-5 flex flex-wrap gap-2" aria-label="Showcase highlights">
+          {p.highlights.map((h, i) => (
+            <li key={h} style={{ ['--i' as string]: i }} className="rounded-full border border-line px-3 py-1 text-[13px] text-body">
               {h}
             </li>
           ))}
@@ -208,12 +216,14 @@ function ProjectModal({ project: p, onClose }: { project: Project | null; onClos
                           <dt className="text-muted">Google Play rating</dt>
                           <dd className="mt-1 inline-flex items-center gap-1 text-ink">
                             <Icon name="star" className="size-4" />
-                            {p.rating.stars.toFixed(1)}
+                            <CountUp value={p.rating.stars} decimals={1} />
                           </dd>
                         </div>
                         <div>
                           <dt className="text-muted">Downloads</dt>
-                          <dd className="mt-1 text-ink">{p.rating.downloads}</dd>
+                          <dd className="mt-1 text-ink">
+                            <CountText text={p.rating.downloads} />
+                          </dd>
                         </div>
                       </>
                     )}
