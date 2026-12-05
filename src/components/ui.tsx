@@ -100,10 +100,13 @@ export function Icon({ name, className = 'size-4' }: { name: string; className?:
     down: 'M12 5v14M6 13l6 6 6-6',
     mail: 'M4 6h16v12H4zM4 7l8 6 8-6',
     menu: 'M4 8h16M4 16h16',
+    star: 'M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.35L12 17.36l-5.7 3 1.09-6.35-4.62-4.5 6.38-.93z',
+    googleplay:
+      'M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z',
     apple:
       'M16.5 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.8-3-.8-1.6 0-3 .9-3.8 2.3-1.6 2.8-.4 6.9 1.2 9.2.8 1.1 1.7 2.3 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.2.9-1.3 1.3-2.5 1.3-2.6 0 0-2.5-1-2.5-3.8zM14.2 5.8c.6-.8 1.1-1.8 1-2.8-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.7-1 2.7 1 .1 2.1-.5 2.7-1.3z',
   }[name]
-  const filled = name === 'play' || name === 'apple'
+  const filled = ['play', 'apple', 'googleplay', 'star'].includes(name)
   return (
     <svg
       viewBox="0 0 24 24"
@@ -196,5 +199,54 @@ export function CloseButton({ onClick, light = false }: { onClick: () => void; l
     >
       <Icon name="close" className="size-5" />
     </button>
+  )
+}
+
+/** "Get it on Google Play" store button. dark = filled black badge, otherwise outlined. */
+export function PlayStoreButton({ href, dark = false, label }: { href: string; dark?: boolean; label: string }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`Get ${label} on Google Play (opens in a new tab)`}
+      className={`group inline-flex min-h-12 items-center gap-3 rounded-2xl pr-5 pl-4 transition duration-200 hover:-translate-y-px ${
+        dark ? 'bg-ink text-white hover:bg-black' : 'border border-line bg-white text-ink hover:border-ink'
+      }`}
+    >
+      <Icon name="googleplay" className="size-5 shrink-0" />
+      <span className="flex flex-col text-left leading-none">
+        <span className={`text-[10px] font-medium tracking-wide uppercase ${dark ? 'text-white/70' : 'text-muted'}`}>
+          Get it on
+        </span>
+        <span className="mt-1 text-[16px] font-semibold tracking-tight">Google Play</span>
+      </span>
+      <Icon name="arrow" className="size-3.5 opacity-50 transition group-hover:opacity-100" />
+    </a>
+  )
+}
+
+/** "★ 4.4 · 100K+ downloads on Google Play" — values come from portfolio.ts. */
+export function PlayRating({
+  rating,
+  className = '',
+}: {
+  rating: { stars: number; downloads: string; asOf: string }
+  className?: string
+}) {
+  return (
+    <p
+      className={`flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-body ${className}`}
+      title={`Google Play figures as of ${rating.asOf}`}
+    >
+      <span className="inline-flex items-center gap-1 font-semibold text-ink">
+        <Icon name="star" className="size-4" />
+        {rating.stars.toFixed(1)}
+      </span>
+      <span aria-hidden="true" className="text-[#c4c4c4]">·</span>
+      <span>{rating.downloads} downloads</span>
+      <span aria-hidden="true" className="text-[#c4c4c4]">·</span>
+      <span className="text-muted">Google Play</span>
+    </p>
   )
 }

@@ -1,7 +1,23 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import type { Screenshot, Video } from '../data/portfolio'
 import { asset, embedThumb, isEmbed, toEmbedUrl } from '../lib/media'
 import { CloseButton, Icon, Modal, Placeholder } from './ui'
+
+/* ───────────── Image shape detection ───────────── */
+
+export type Shape = 'portrait' | 'landscape'
+
+/** Loads an image off-screen and reports whether it is portrait or landscape. */
+export function useShape(src: string): Shape | null {
+  const [shape, setShape] = useState<Shape | null>(null)
+  useEffect(() => {
+    if (!src) return
+    const img = new Image()
+    img.onload = () => setShape(img.naturalWidth >= img.naturalHeight ? 'landscape' : 'portrait')
+    img.src = src
+  }, [src])
+  return shape
+}
 
 /* ───────────── Screenshot grid + lightbox ───────────── */
 
@@ -9,7 +25,13 @@ export function ScreenshotGrid({ shots, title }: { shots: Screenshot[]; title: s
   const [index, setIndex] = useState<number | null>(null)
   return (
     <>
-      <ul className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
+      <ul
+        className={
+          shots.some((s) => s.orientation === 'auto' && s.src)
+            ? 'columns-2 gap-3 sm:gap-4 lg:columns-3 [&>li]:mb-5 [&>li]:break-inside-avoid'
+            : 'grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4'
+        }
+      >
         {shots.map((s, i) => (
           <li key={i}>
             <button
@@ -20,23 +42,30 @@ export function ScreenshotGrid({ shots, title }: { shots: Screenshot[]; title: s
             >
               <div
                 className={`overflow-hidden ${
-                  s.orientation === 'portrait' ? 'aspect-[9/16]' : 'aspect-video'
+                  s.orientation === 'auto' && s.src
+                    ? ''
+                    : s.orientation === 'landscape'
+                      ? 'aspect-video'
+                      : 'aspect-[9/16]'
                 }`}
               >
                 {s.src ? (
                   <img
                     src={asset(s.src)}
-                    alt={`${title} — ${s.caption}`}
+                    alt={s.caption}
                     loading="lazy"
                     decoding="async"
-                    className="h-full w-full object-contain transition duration-500 group-hover:scale-[1.02]"
+                    referrerPolicy="no-referrer"
+                    className={`w-full transition duration-500 group-hover:scale-[1.02] ${
+                      s.orientation === 'auto' ? 'h-auto' : 'h-full object-contain'
+                    }`}
                   />
                 ) : (
                   <Placeholder label="Screenshot placeholder" path={s.suggestedPath} />
                 )}
               </div>
             </button>
-            <p className="mt-2 text-[13px] text-muted">{s.caption}</p>
+            {s.orientation !== 'auto' && <p className="mt-2 text-[13px] text-muted">{s.caption}</p>}
           </li>
         ))}
       </ul>
@@ -78,7 +107,7 @@ function Lightbox({
               <span className="font-medium">{title}</span>
               <span className="text-white/60">
                 {' '}
-                · {s.caption} · {index! + 1}/{shots.length}
+                · {index! + 1}/{shots.length}
               </span>
             </figcaption>
             <CloseButton onClick={close} light />
@@ -86,15 +115,24 @@ function Lightbox({
           <div className="relative flex min-h-0 flex-1 items-center justify-center">
             <div
               key={index}
-              className={`h-full max-w-full animate-[fadein_.25s_ease] overflow-hidden rounded-2xl ${
-                s.orientation === 'portrait' ? 'aspect-[9/16]' : 'aspect-video h-auto w-full'
+              className={`max-w-full animate-[fadein_.25s_ease] overflow-hidden rounded-2xl ${
+                s.orientation === 'auto' && s.src
+                  ? 'flex h-full items-center justify-center'
+                  : s.orientation === 'landscape'
+                    ? 'aspect-video h-auto w-full'
+                    : 'aspect-[9/16] h-full'
               }`}
             >
               {s.src ? (
                 <img
                   src={asset(s.src)}
-                  alt={`${title} — ${s.caption}`}
-                  className="h-full w-full object-contain"
+                  alt={s.caption}
+                  referrerPolicy="no-referrer"
+                  className={
+                    s.orientation === 'auto'
+                      ? 'max-h-full max-w-full rounded-2xl object-contain'
+                      : 'h-full w-full object-contain'
+                  }
                 />
               ) : (
                 <Placeholder label="Screenshot placeholder" path={s.suggestedPath} />

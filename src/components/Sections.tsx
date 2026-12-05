@@ -12,7 +12,7 @@ export function About() {
   const facts = [
     { k: '1 year', v: 'Unity development' },
     { k: '2.5 years', v: 'Unity animation & FX/VFX' },
-    { k: `${projects.length}`, v: 'Published App Store titles featured' },
+    { k: `${projects.length}`, v: 'Published games on Google Play' },
   ]
   return (
     <Section id="about" eyebrow="About me" title="Gameplay you can feel, motion that tells you what happened." tone="mist">
@@ -34,7 +34,7 @@ export function About() {
           </p>
           <p>
             My animation work covers 2D and 3D — characters, UI and gameplay moments — along with FX and VFX that add
-            feedback and polish. I’ve worked on published mobile games, including the three App Store titles featured
+            feedback and polish. I’ve worked on published mobile games, including the three Google Play titles featured
             below.
           </p>
           <p>

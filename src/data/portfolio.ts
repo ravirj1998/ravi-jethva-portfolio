@@ -18,8 +18,11 @@ export type Screenshot = {
   src: string
   /** Short caption, also used as alt text. */
   caption: string
-  /** 'portrait' for phone screenshots (9:19.5), 'landscape' for 16:9 */
-  orientation: 'portrait' | 'landscape'
+  /**
+   * 'portrait' for phone screenshots, 'landscape' for 16:9,
+   * 'auto' to detect from the image itself once it loads.
+   */
+  orientation: 'portrait' | 'landscape' | 'auto'
   /** Where the file should go — shown on the placeholder. */
   suggestedPath: string
 }
@@ -44,7 +47,10 @@ export type Project = {
   title: string
   genre: string
   publisher: string
-  appStoreUrl: string
+  /** Google Play store page */
+  playStoreUrl: string
+  /** Optional App Store page — not shown on the site, kept for reference */
+  appStoreUrl?: string
   description: string
   /** What this project showcases (from the brief). */
   highlights: string[]
@@ -56,6 +62,11 @@ export type Project = {
   contributions: string[]
   /** App icon / cover image. Leave '' for a placeholder. */
   cover: string
+  /**
+   * Google Play rating, copied by hand from the store page.
+   * Update the numbers (and asOf) whenever you like; delete to hide.
+   */
+  rating?: { stars: number; downloads: string; asOf: string }
   screenshots: Screenshot[]
   videos: Video[]
 }
@@ -83,7 +94,23 @@ export const contact = {
 /** Extra social links for the footer — add { label, url } entries when available. */
 export const socials: { label: string; url: string }[] = []
 
-const shot = (folder: string, n: number, caption: string): Screenshot => ({
+/**
+ * Google Play screenshots, loaded straight from Google's image server.
+ * To use your own files instead, put them in public/images/<game>/ and
+ * replace these with shot()-style entries pointing at the local path.
+ */
+const PLAY = 'https://play-lh.googleusercontent.com/'
+const playShots = (game: string, ids: string[]): Screenshot[] =>
+  ids.map((id, i) => ({
+    src: `${PLAY}${id}=w1080`,
+    caption: `${game} — Google Play screenshot ${i + 1}`,
+    orientation: 'auto',
+    suggestedPath: '',
+  }))
+const playIcon = (id: string) => `${PLAY}${id}=s512`
+
+// Kept for local screenshots: shot('christmas-blast', 1, 'Match gameplay')
+export const shot = (folder: string, n: number, caption: string): Screenshot => ({
   src: '',
   caption,
   orientation: 'portrait',
@@ -95,8 +122,9 @@ export const projects: Project[] = [
     id: 'christmas-blast',
     number: '01',
     title: 'Christmas Blast',
-    genre: 'Casual puzzle · iOS',
-    publisher: 'GameAnnie',
+    genre: 'Casual puzzle · Android',
+    publisher: 'GAMEANNIE LLP',
+    playStoreUrl: 'https://play.google.com/store/apps/details?id=com.gameannie.christmasblast',
     appStoreUrl: 'https://apps.apple.com/in/app/christmas-blast/id6444334083',
     description:
       'A festive casual puzzle game featuring engaging match-style gameplay, candies, boosters, progression, UI interactions, buttons, popups, and events.',
@@ -108,13 +136,20 @@ export const projects: Project[] = [
       'Visual effects',
     ],
     contributions: [],
-    cover: '',
-    screenshots: [
-      shot('christmas-blast', 1, 'Match gameplay'),
-      shot('christmas-blast', 2, 'Boosters'),
-      shot('christmas-blast', 3, 'Popup & button interactions'),
-      shot('christmas-blast', 4, 'Special event'),
-    ],
+    cover: playIcon('DYrFtOODWA1815J38N1qSe4OmpfJ3YedJDqiZogbtjCepOOUbuP60t2MTQy_905voPeVleMGihVED1G-HWcG7g'),
+    rating: { stars: 4.4, downloads: '100K+', asOf: 'Dec 2026' },
+    screenshots: playShots('Christmas Blast', [
+        '-WOAwCly41-DKiJwGWM16M4-57r3XZYapGsMtYPlsw6Qk2zgJ53BMIENk7JoUtHhERmHt5Hr4gJr6IsnpfdteA',
+        '-GrzQ-wxJOuQkeRYc0ZHT_zZ7tSx8H-I4FskzB-Xx3ppNW4L0MNbJpg7df8lNpNaedob-QbSZThhSzgPslb4',
+        '4_6rMG3h8r2AF6lSPpVIwLAlJpSJQGj7fEwWmOaDGgpHRKmMgFwW3UdObQtRR3Rk2VxqbBKMpfWRZ7-EnA4l',
+        'zCyp_N7fG8cBVxd5PozkjtrD0ME9Ns5-neohGVxQaC8_MMBePaqjj3ym8OoNL57pbnQA3qPQa1w1Qffmu8gZPA',
+        'Ea1AW14H-B0358-qQci9Vxs_cdEdVwZZOhQ6JbNGkYZR7Cr0cyQk9UAGkMUZBghDx4CkPUmm-DgrZFAJsM-HkA',
+        'dWT7NZKCuKK0V3GZRpcsStPoK1_HeGmsJ2pEVwy64WefzVzJRNvt4b8MFbtXUB7Vvdb4MH15SOrERm72cuZSPA',
+        'yUjGBWII1rg25b-r7eJevJzSipu96S4ZdzIM9We827vrPS5kor054CCCFHEBzh-Rz3FLdBhuw3sLz4xRKa3I4g',
+        '6MZ8ujx5iixDTq8-bDXNBWtbp9Z6pnhN_A9Vqo3csGIJpb0Aq29Pw5BMyKysx2tlcPmJXTgTzi_sOaqQhf3zMg',
+        'SIf-heQLTMJoKW0qZFNVH2C3ihe_ksIAXVjiqawyBt-N9xKqRHincV_tGIREIfuYNdjqOXl27FTpQMjU87sS',
+        'pjXl-Avmom8oh3u6d4i8ROJACZDbvzGwoxCOItnf3homS35SDO5LDYiXnziB5CBV9NHQ3kiBfU8nUSgTlzy-',
+      ]),
     videos: [
       {
         title: 'Christmas Blast — gameplay & UI',
@@ -129,8 +164,9 @@ export const projects: Project[] = [
     id: 'mansion-mystery',
     number: '02',
     title: 'Mansion Mystery: Secrets Home',
-    genre: 'Match-3 · Home design · iOS',
-    publisher: 'GameAnnie',
+    genre: 'Match-3 · Home design · Android',
+    publisher: 'GAMEANNIE LLP',
+    playStoreUrl: 'https://play.google.com/store/apps/details?id=com.mansionmystery.manor.match3.design.puzzle.matters',
     appStoreUrl: 'https://apps.apple.com/in/app/mansion-mystery-secrets-home/id1661743894',
     description:
       'A mystery-themed match-3 game combining puzzle gameplay, home decoration, renovation, and story progression.',
@@ -141,13 +177,18 @@ export const projects: Project[] = [
       'UI animations',
     ],
     contributions: [],
-    cover: '',
-    screenshots: [
-      shot('mansion-mystery', 1, 'Match-3 gameplay'),
-      shot('mansion-mystery', 2, 'Mansion decoration'),
-      shot('mansion-mystery', 3, 'Renovation'),
-      shot('mansion-mystery', 4, 'Story progression'),
-    ],
+    cover: playIcon('3ggSSW7QawV86SwLG5Tmxz306krMLDv2jusx6osv3OZrz62qf7cOg3SfPlSjQbiitok9aPwzdUpmLW_Q4VU9Dg'),
+    rating: { stars: 3.5, downloads: '500K+', asOf: 'Dec 2026' },
+    screenshots: playShots('Mansion Mystery', [
+        '8vwaE1n2j-hvbWCImxd5MBzVQPE--M6_lQdnyj4NnqQaGOSfNeQPW2NGyvnPJEFsvlhPLbJJeNhec3jDVSduqQ',
+        'zfedmlhlHLyI4yQfJTAQVTs3nVYqXHdRHPOSfMifn9KqBkRkvtOqxr7ktRY2zzv_GvlyleACObvYHi7x_m9RXQ',
+        'eG0tCOJEEZ35e41wVtpcYcjxhW064f1L0vyXKiR3H5jdNdsG7G8kjQbTdZ8awIdzm5dR_jCrwm5XMq7MEp41',
+        'vaz88bUmj38tYNQ5z90Pygqngso-I5CG2uNaBuE_S4zDlgqB6mzvHazZtdZhMuN6m5jMdOQY1SQcvicr_VYJ1g',
+        'NILtKD2ulsW5tfRsz3_vCA_Mon3knOlXI5SBBFCE0GKgGRarxjcZx_T3bO098RfyaR4jfg2I3UXwigkARi99',
+        '-BNVJctvXb0BI1AVoA7V-DOJP8QR3h4GRsBDco2q5GkypZSk0MJYCaKmIQzrLnf3I4GRXrSCLnyY2CsTGXQuEQ0',
+        'If3zNR0alsCFvsPdtZRIdz8vU29fWjY2UhZXIj0RYnjzTSBiZ-4oCxkvLi0OLVdl_h0hT2tIsvy-U87etARWH98',
+        'T8IhKwbqbp8oESMSXbSlxuKi0hae3SArQU1O6rc0qtxWfikXvgvwwwbIlY5l3CHfkbcsUneSYvQFiMEq9mEcjQ',
+      ]),
     videos: [
       {
         title: 'Mansion Mystery — gameplay & renovation',
@@ -162,8 +203,9 @@ export const projects: Project[] = [
     id: 'american-cooking-star',
     number: '03',
     title: 'American Cooking Star',
-    genre: 'Cooking simulation · iOS',
-    publisher: 'GameAnnie',
+    genre: 'Cooking simulation · Android',
+    publisher: 'GAMEANNIE LLP',
+    playStoreUrl: 'https://play.google.com/store/apps/details?id=com.gameannie.americancookingstar.chef.cooking.games',
     appStoreUrl: 'https://apps.apple.com/in/app/american-cooking-star/id1661741639',
     description:
       'A cooking simulation game featuring food preparation, customer interactions, expressive character animations, and multiple food trucks.',
@@ -176,13 +218,16 @@ export const projects: Project[] = [
       'VS challenges',
     ],
     contributions: [],
-    cover: '',
-    screenshots: [
-      shot('american-cooking-star', 1, 'Food preparation'),
-      shot('american-cooking-star', 2, 'Customer expressions'),
-      shot('american-cooking-star', 3, 'Food trucks'),
-      shot('american-cooking-star', 4, 'VS challenge'),
-    ],
+    cover: playIcon('3ujfl0qXz7rfH6fiAp1dD-ONS9-fllGV1XG3Z3C3h30z0SJIEgbKOTMvKOPPS_4h2g4ELgY0Mk8D_-fDSxZJ'),
+    rating: { stars: 3.7, downloads: '500K+', asOf: 'Dec 2026' },
+    screenshots: playShots('American Cooking Star', [
+        'DJiJD6oFHMmlC7WYxqHTWOQ3f0TK-bQ5Wc9gZtfTF0jCpUq_GaUGifnSm5RYkFdEz5nHohwgyo2GHQ8Ge6z-',
+        'wN3cdtoLIhMC5RH0ERtOWKlCffNUTDEayoaEbaw-mbOYxf2GFeYlEdaV2aHqcSScZW8fxbwyMZJsSkCRaUtK60g',
+        'ZXj1Mnoq09UZehyItSt1Pm-iWXhiWrYnZpwtJfYOi0UXeK--X4yr5fSB7KuieTLZtzI03In4Wy_B-uOO9-CY6g',
+        'CiQmdG_dKaieeA0CGCeC2aJsnaO4FdBPA5dNev37-HNEAm5ySjJli5jUJ9Vb7ily-hcBNazyGmj8NgDvW-gtpg',
+        'PyBVgBgbea7c9XCD1LkZyyqSGpXtkViJr_mjiNtlp4zsVYpO5bBCg-CcOsQ1mY5ZmNmQ0r4okCXEnUvX1myqi5U',
+        'IPkn4e2w64PWLcCof_DKtA5WPNtqNgJuchozxQwhaRNZ6bdYXq9w0GihXMoA0_DbK1Ce_eJmprekUhMe6QMdMw',
+      ]),
     videos: [
       {
         title: 'American Cooking Star — gameplay',
