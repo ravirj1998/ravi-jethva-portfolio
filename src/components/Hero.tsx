@@ -1,0 +1,119 @@
+import { profile } from '../data/portfolio'
+import { Icon, btnPrimary, btnSecondary } from './ui'
+
+export function Hero() {
+  return (
+    <section id="top" className="relative px-5 pt-28 pb-16 sm:px-8 md:pt-36 md:pb-24">
+      <div className="mx-auto max-w-6xl text-center">
+        <p className="mx-auto inline-flex max-w-full items-center gap-2 rounded-2xl border sm:rounded-full border-line px-4 py-1.5 text-[13px] font-medium text-body">
+          <span className="size-1.5 shrink-0 rounded-full bg-ink" aria-hidden="true" />
+          <span>{profile.title}</span>
+        </p>
+        <h1 className="mx-auto mt-7 max-w-4xl font-display text-[clamp(40px,7.2vw,84px)] leading-[1.02] font-semibold tracking-[-0.035em] text-ink">
+          {profile.heroHeading}
+        </h1>
+        <p className="mx-auto mt-6 max-w-2xl text-[17px] leading-relaxed text-body md:text-lg">
+          {profile.heroText}
+        </p>
+        <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
+          <a href="#work" className={btnPrimary}>
+            View My Work
+            <Icon name="down" />
+          </a>
+          <a href="#contact" className={btnSecondary}>
+            Contact Me
+          </a>
+        </div>
+      </div>
+
+      <figure className="mx-auto mt-14 max-w-5xl md:mt-20">
+        <div className="overflow-hidden rounded-[28px] border border-line bg-mist">
+          <BounceVisual />
+        </div>
+        <figcaption className="mt-3 flex flex-wrap justify-center gap-x-5 gap-y-1 text-[13px] text-muted">
+          <span>Squash &amp; stretch</span>
+          <span aria-hidden="true">·</span>
+          <span>Ease in / ease out</span>
+          <span aria-hidden="true">·</span>
+          <span>Keyframed in a timeline</span>
+        </figcaption>
+      </figure>
+    </section>
+  )
+}
+
+/** Minimal animation-principles visual: a keyed bouncing ball, its spacing chart and curve. */
+function BounceVisual() {
+  // ease-in spacing for the onion-skin frames (top → ground)
+  const ghosts = [62, 68, 84, 110, 146, 190]
+  const ticks = Array.from({ length: 41 }, (_, i) => 100 + i * 20)
+  // bounce height curve for the graph panel
+  const curve = Array.from({ length: 61 }, (_, i) => {
+    const t = i / 60
+    const x = 660 + t * 240
+    const y = 70 + Math.abs(Math.cos(t * Math.PI * 2)) * -1 * 120 + 120 + 30
+    return `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`
+  }).join(' ')
+
+  return (
+    <svg
+      viewBox="0 0 1000 330"
+      role="img"
+      aria-label="Animated bouncing ball showing squash and stretch, its spacing chart, and a keyframe timeline"
+      className="block h-auto w-full"
+    >
+      {/* spacing chart (onion skins) */}
+      <g fill="none" stroke="#111">
+        {ghosts.map((y, i) => (
+          <circle key={y} cx="300" cy={y} r="26" strokeOpacity={0.08 + i * 0.05} strokeWidth="1.5" />
+        ))}
+      </g>
+      <line x1="250" y1="34" x2="250" y2="218" stroke="#d4d4d4" strokeWidth="1" />
+      {ghosts.map((y) => (
+        <line key={`t${y}`} x1="244" y1={y} x2="256" y2={y} stroke="#9a9a9a" strokeWidth="1.5" />
+      ))}
+
+      {/* ground + shadow */}
+      <line x1="160" y1="240" x2="840" y2="240" stroke="#dcdcdc" strokeWidth="1.5" />
+      <ellipse className="ball-shadow" cx="500" cy="242" rx="34" ry="5" fill="#111" />
+
+      {/* the ball */}
+      <g className="ball-y">
+        <g className="ball-squash">
+          <circle cx="500" cy="62" r="28" fill="#111" />
+          <circle cx="490" cy="52" r="7" fill="#fff" fillOpacity="0.18" />
+        </g>
+      </g>
+
+      {/* graph editor curve */}
+      <g>
+        <line x1="660" y1="40" x2="660" y2="220" stroke="#d4d4d4" />
+        <path d={curve} fill="none" stroke="#111" strokeWidth="2" />
+        {[660, 720, 780, 840, 900].map((x, i) => (
+          <circle key={x} cx={x} cy={i % 2 ? 220 : 100} r="4.5" fill="#fff" stroke="#111" strokeWidth="2" />
+        ))}
+      </g>
+
+      {/* timeline */}
+      <rect x="80" y="268" width="840" height="40" rx="12" fill="#fff" stroke="#eaeaea" />
+      {ticks.map((x, i) => (
+        <line
+          key={x}
+          x1={x}
+          x2={x}
+          y1={i % 5 ? 284 : 279}
+          y2="292"
+          stroke={i % 5 ? '#e2e2e2' : '#bdbdbd'}
+          strokeWidth="1.2"
+        />
+      ))}
+      {[100, 300, 500, 700, 900].map((x) => (
+        <rect key={`k${x}`} x={x - 6} y={282} width="12" height="12" rx="2" transform={`rotate(45 ${x} 288)`} fill="#111" />
+      ))}
+      <g className="playhead" style={{ ['--track' as string]: '800px' }}>
+        <line x1="100" y1="262" x2="100" y2="314" stroke="#111" strokeWidth="2" />
+        <circle cx="100" cy="262" r="4" fill="#111" />
+      </g>
+    </svg>
+  )
+}
