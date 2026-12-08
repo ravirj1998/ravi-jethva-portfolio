@@ -79,7 +79,8 @@ h3 {
     animation-timing-function: cubic-bezier(0.33, 0, 0.67, 0);
   }
   50% {
-    transform: translateY(150px);
+    /* 150 viewBox units = 150/56 of the ball's own height */
+    transform: translateY(267.857%);
     animation-timing-function: cubic-bezier(0.33, 1, 0.67, 1);
   }
 }
@@ -116,23 +117,27 @@ h3 {
     transform: translateX(0);
   }
   to {
-    transform: translateX(var(--track, 260px));
+    /* 800 viewBox units = 100 × the playhead's own 8-unit width */
+    transform: translateX(10000%);
   }
 }
+/* HTML layers animated with transform/opacity only, so the GPU composites them. */
 .ball-y {
+  will-change: transform;
   animation: ball-y 1.6s infinite;
 }
 .ball-squash {
   transform-origin: 50% 100%;
-  transform-box: fill-box;
+  will-change: transform;
   animation: ball-squash 1.6s infinite linear;
 }
 .ball-shadow {
   transform-origin: center;
-  transform-box: fill-box;
+  will-change: transform, opacity;
   animation: shadow-pulse 1.6s infinite;
 }
 .playhead {
+  will-change: transform;
   animation: playhead 3.2s infinite linear;
 }
 

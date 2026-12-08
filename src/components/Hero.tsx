@@ -88,7 +88,19 @@ function BounceVisual() {
     return `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`
   }).join(' ')
 
+  // The moving parts sit in their own HTML layers over the static SVG, positioned in
+  // viewBox units (1000 × 330) as percentages. Transforms on HTML layers run on the
+  // GPU; the same transforms on SVG children make the browser redraw the whole
+  // drawing every frame, which stutters on slower machines.
+  const at = (x: number, y: number, w: number, h: number): React.CSSProperties => ({
+    left: `${x / 10}%`,
+    top: `${(y / 330) * 100}%`,
+    width: `${w / 10}%`,
+    height: `${(h / 330) * 100}%`,
+  })
+
   return (
+    <div className="relative">
     <svg
       viewBox="0 0 1000 330"
       role="img"
@@ -106,17 +118,8 @@ function BounceVisual() {
         <line key={`t${y}`} x1="244" y1={y} x2="256" y2={y} stroke="#9a9a9a" strokeWidth="1.5" />
       ))}
 
-      {/* ground + shadow */}
+      {/* ground */}
       <line x1="160" y1="240" x2="840" y2="240" stroke="#dcdcdc" strokeWidth="1.5" />
-      <ellipse className="ball-shadow" cx="500" cy="242" rx="34" ry="5" fill="#111" />
-
-      {/* the ball */}
-      <g className="ball-y">
-        <g className="ball-squash">
-          <circle cx="500" cy="62" r="28" fill="#111" />
-          <circle cx="490" cy="52" r="7" fill="#fff" fillOpacity="0.18" />
-        </g>
-      </g>
 
       {/* graph editor curve */}
       <g>
@@ -143,10 +146,26 @@ function BounceVisual() {
       {[100, 300, 500, 700, 900].map((x) => (
         <rect key={`k${x}`} x={x - 6} y={282} width="12" height="12" rx="2" transform={`rotate(45 ${x} 288)`} fill="#111" />
       ))}
-      <g className="playhead" style={{ ['--track' as string]: '800px' }}>
-        <line x1="100" y1="262" x2="100" y2="314" stroke="#111" strokeWidth="2" />
-        <circle cx="100" cy="262" r="4" fill="#111" />
-      </g>
     </svg>
+
+      {/* shadow (ellipse at 500,242, 68 × 10) */}
+      <div aria-hidden="true" className="ball-shadow absolute rounded-[50%] bg-[#111]" style={at(466, 237, 68, 10)} />
+
+      {/* the ball (circle at 500,62, r 28) */}
+      <div aria-hidden="true" className="ball-y absolute" style={at(472, 34, 56, 56)}>
+        <svg viewBox="0 0 56 56" className="ball-squash block h-full w-full">
+          <circle cx="28" cy="28" r="28" fill="#111" />
+          <circle cx="18" cy="18" r="7" fill="#fff" fillOpacity="0.18" />
+        </svg>
+      </div>
+
+      {/* playhead (line x 100, y 262–314; knob r 4), travels 800 units = 100 × its width */}
+      <div aria-hidden="true" className="playhead absolute" style={at(96, 258, 8, 56)}>
+        <svg viewBox="0 0 8 56" className="block h-full w-full">
+          <line x1="4" y1="4" x2="4" y2="56" stroke="#111" strokeWidth="2" />
+          <circle cx="4" cy="4" r="4" fill="#111" />
+        </svg>
+      </div>
+    </div>
   )
 }

@@ -103,6 +103,7 @@ export function Icon({ name, className = 'size-4' }: { name: string; className?:
     arrow: 'M7 17L17 7M9 7h8v8',
     down: 'M12 5v14M6 13l6 6 6-6',
     mail: 'M4 6h16v12H4zM4 7l8 6 8-6',
+    chat: 'M4.5 19.5l1.2-3.6A8 8 0 1 1 8.6 18.6zM9 12h.01M12 12h.01M15 12h.01',
     menu: 'M4 8h16M4 16h16',
     star: 'M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.35L12 17.36l-5.7 3 1.09-6.35-4.62-4.5 6.38-.93z',
     googleplay:

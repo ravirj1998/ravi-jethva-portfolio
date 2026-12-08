@@ -39,6 +39,8 @@ export type Video = {
   poster: string
   /** Where the file should go — shown on the placeholder so it's easy to replace. */
   suggestedPath: string
+  /** 'portrait' for phone-held (9:20) footage. Defaults to landscape (16:9). */
+  orientation?: 'portrait' | 'landscape'
 }
 
 export type Project = {
@@ -79,16 +81,18 @@ export const profile = {
   heroText:
     'I’m Ravi Jethva, a Unity Developer and 2D/3D Animator passionate about creating engaging gameplay experiences, expressive animations, and immersive visual effects.',
   /** Profile photo path, e.g. 'images/profile/ravi-jethva.jpg'. '' = placeholder. */
-  photo: '',
+  photo: 'images/profile/ravi-jethva.jpg',
 }
 
 export const contact = {
   /** e.g. 'ravi@example.com' — leave '' until supplied */
-  email: '',
+  email: 'jethvaravirj@gmail.com',
+  /** WhatsApp number with country code, digits only (91 = India). Used by the Contact Me button. */
+  whatsapp: '917405610443',
   /** e.g. 'https://www.linkedin.com/in/your-handle' */
-  linkedin: '',
+  linkedin: 'https://www.linkedin.com/in/ravi-jethva-b33908207',
   /** e.g. 'resume/Ravi-Jethva-Resume.pdf' (put the file in public/resume) */
-  resume: '',
+  resume: 'resume/Ravi-Jethva-Resume.pdf',
 }
 
 /** Extra social links for the footer — add { label, url } entries when available. */
@@ -135,7 +139,12 @@ export const projects: Project[] = [
       'Special events',
       'Visual effects',
     ],
-    contributions: [],
+    contributions: [
+      'Match-3 candy and special candy animations and particles',
+      'Booster animations and particles',
+      'UI button and popup animations',
+      'Building-area object animations and particles',
+    ],
     cover: playIcon('DYrFtOODWA1815J38N1qSe4OmpfJ3YedJDqiZogbtjCepOOUbuP60t2MTQy_905voPeVleMGihVED1G-HWcG7g'),
     rating: { stars: 4.4, downloads: '100K+', asOf: 'Dec 2026' },
     screenshots: playShots('Christmas Blast', [
@@ -149,16 +158,8 @@ export const projects: Project[] = [
         '6MZ8ujx5iixDTq8-bDXNBWtbp9Z6pnhN_A9Vqo3csGIJpb0Aq29Pw5BMyKysx2tlcPmJXTgTzi_sOaqQhf3zMg',
         'SIf-heQLTMJoKW0qZFNVH2C3ihe_ksIAXVjiqawyBt-N9xKqRHincV_tGIREIfuYNdjqOXl27FTpQMjU87sS',
         'pjXl-Avmom8oh3u6d4i8ROJACZDbvzGwoxCOItnf3homS35SDO5LDYiXnziB5CBV9NHQ3kiBfU8nUSgTlzy-',
-      ]),
-    videos: [
-      {
-        title: 'Christmas Blast — gameplay & UI',
-        category: 'Gameplay',
-        src: '',
-        poster: '',
-        suggestedPath: 'videos/gameplay/christmas-blast-gameplay.mp4',
-      },
-    ],
+      ]).slice(0, 6), // show at most 6
+    videos: [],
   },
   {
     id: 'mansion-mystery',
@@ -176,7 +177,14 @@ export const projects: Project[] = [
       'Renovation features',
       'UI animations',
     ],
-    contributions: [],
+    contributions: [
+      'Match-3 candy and special candy animations and particles',
+      'Booster animations and particles',
+      'UI button and popup animations',
+      'Mansion decoration and renovation animations and particles',
+      'Mystery mini-game animations and particles',
+      'Map design for all mansion areas',
+    ],
     cover: playIcon('3ggSSW7QawV86SwLG5Tmxz306krMLDv2jusx6osv3OZrz62qf7cOg3SfPlSjQbiitok9aPwzdUpmLW_Q4VU9Dg'),
     rating: { stars: 3.5, downloads: '500K+', asOf: 'Dec 2026' },
     screenshots: playShots('Mansion Mystery', [
@@ -189,15 +197,7 @@ export const projects: Project[] = [
         'If3zNR0alsCFvsPdtZRIdz8vU29fWjY2UhZXIj0RYnjzTSBiZ-4oCxkvLi0OLVdl_h0hT2tIsvy-U87etARWH98',
         'T8IhKwbqbp8oESMSXbSlxuKi0hae3SArQU1O6rc0qtxWfikXvgvwwwbIlY5l3CHfkbcsUneSYvQFiMEq9mEcjQ',
       ]),
-    videos: [
-      {
-        title: 'Mansion Mystery — gameplay & renovation',
-        category: 'Gameplay',
-        src: '',
-        poster: '',
-        suggestedPath: 'videos/gameplay/mansion-mystery-gameplay.mp4',
-      },
-    ],
+    videos: [],
   },
   {
     id: 'american-cooking-star',
@@ -217,7 +217,12 @@ export const projects: Project[] = [
       '10+ food trucks',
       'VS challenges',
     ],
-    contributions: [],
+    contributions: [
+      'UI button and popup animations',
+      'In-game event animations and UI animations',
+      'Food animations and particles',
+      'Customer animations and expressions using Spine',
+    ],
     cover: playIcon('3ujfl0qXz7rfH6fiAp1dD-ONS9-fllGV1XG3Z3C3h30z0SJIEgbKOTMvKOPPS_4h2g4ELgY0Mk8D_-fDSxZJ'),
     rating: { stars: 3.7, downloads: '500K+', asOf: 'Dec 2026' },
     screenshots: playShots('American Cooking Star', [
@@ -228,50 +233,72 @@ export const projects: Project[] = [
         'PyBVgBgbea7c9XCD1LkZyyqSGpXtkViJr_mjiNtlp4zsVYpO5bBCg-CcOsQ1mY5ZmNmQ0r4okCXEnUvX1myqi5U',
         'IPkn4e2w64PWLcCof_DKtA5WPNtqNgJuchozxQwhaRNZ6bdYXq9w0GihXMoA0_DbK1Ce_eJmprekUhMe6QMdMw',
       ]),
-    videos: [
-      {
-        title: 'American Cooking Star — gameplay',
-        category: 'Gameplay',
-        src: '',
-        poster: '',
-        suggestedPath: 'videos/gameplay/american-cooking-star-gameplay.mp4',
-      },
+    videos: [],
+  },
+  {
+    id: 'mbit-music',
+    number: '04',
+    title: 'MBit Music Video Maker',
+    genre: 'Video editor app · Android',
+    publisher: 'MBit Music Inc.',
+    playStoreUrl: 'https://play.google.com/store/apps/details?id=com.fogg.photovideomaker',
+    description:
+      'An all-in-one app for creating music videos, video and photo statuses and reels, with a large library of templates, beat-synced particle effects, music, transitions and filters.',
+    highlights: [
+      'Video templates',
+      'Beat-synced particle effects',
+      'Transitions & filters',
+      'Lyrical videos',
     ],
+    contributions: [
+      'Video template animations and particles',
+      'Sticker animations',
+    ],
+    cover: playIcon('tUio_3lJPCWNfKNNPgaPiFQ1qlcpPqDS8gPZ4byFrau7PKoh3Ir6aH_jRe5Wz761LEzjw6s1uV7UWhsXnM7isQ'),
+    rating: { stars: 4.2, downloads: '50M+', asOf: 'Dec 2026' },
+    screenshots: playShots('MBit Music Video Maker', [
+      'W0JD9oj0iXg1gMiYGfkyGFKOO_c0ce3dQfNX36IGixHKx7oVXoKam8vUjQJSJEyyVG1qkRF4FXlvGXtsWpDddw',
+      'Y5EnPQFaUv037nSARY0fqNMyjVHnaJ9J_8nElqpYW93Zdv6l2OAuYZyZ8EuH7MicsMHtnsXz0hSQlgqpBjvdpQ',
+      '-JWpDRl-0eonKQRmbRc77lKB-KwtKhRM9AqgcZPlB4huDp5BNfOSzIgRPQLuoo3M0kssEZgnMKLXbjwZ8Ohgmi8',
+      '0TxTWw-_pgpNr9Io5c3yqw2_JiuEwO60zR89CYsLU_e8SVizVDXN9pTyCLv352EG-uKBqfhnVGDjY4Kb0wu4zwc',
+      '6s-EFOahDSmNVbdDV8KPDV_EVBClvnJfOkVym8Cf3QBiXacRydEcu3a-uYdBqrCpri0K6byfycdgKtcShEAivw',
+      'ffUo-oLuQ5HdrpWeK3s7RStXKgsqadQdVKfh5U4TXwp67r2nV73vb1-_TucY91YP1zSVfc5ODsXC85fcIaLKg-M',
+    ]),
+    videos: [],
+  },
+  {
+    id: 'beely-lyrics',
+    number: '05',
+    title: 'Beely Lyrics Video & Slideshow',
+    genre: 'Video editor app · Android',
+    publisher: 'MBit Music Inc.',
+    playStoreUrl: 'https://play.google.com/store/apps/details?id=com.beely.Lyrics.videomaker.videoeditor',
+    description:
+      'A lyrical video status maker for black-screen lyric videos and photo slideshows with songs, built around a large in-app song library.',
+    highlights: [
+      'Lyrical video status',
+      'Black-screen lyric videos',
+      'Photo slideshows with music',
+      'Song library',
+    ],
+    contributions: [
+      'Photo slideshow animations',
+      'Themed particle effects',
+    ],
+    cover: playIcon('tBzlJ_FbXsy0bIQsd9FP4NFTaKqe_eaY4BqpoGJTkWqMoXG70gtxRW0Z931JUa7n-XeEpnpqYRBjHJ5L6ym6rA'),
+    rating: { stars: 4.4, downloads: '10M+', asOf: 'Dec 2026' },
+    screenshots: playShots('Beely Lyrics Video & Slideshow', [
+      'UVIEXl_PMUSrPevtPKcg2DE8bbd4N9ozsQvsjMKrrzdRuNzAulFQXz6_3fBSRsGJ78ex38WfIdmJOzXMfXeUuw',
+      'EIsLEYEuxl7IWGGeq9EzXzuvBjDNoSHV6CbT0HfKfM7x_P3V2Jr1mfCSJwe71e4hHi1X-0ExOkCSSfISknM',
+      'UcLADyyXO5tRnGWyxNGcPp2Dp1P3HD2dTSeYYtHMxcUENQrNDVUPx36Xm4Vzlvcmpin0EVja6LQfzIlPXvtOp5c',
+      'IgZUHhsqXauC81glh7FG-FoMuQ3MEHnHDE56EOM6EL36qxRRLMhQk9lAeJCVg0oXX1bcc_c_LeqcDItMOJclfQ',
+      'C0TqoRU-tjYo5FQgV1ux1dtOrQR2RSQQBrwUpZzTJvYaZLBpbd6RSk0cDkuaas0utfVBizrtS6DBV5FswGJIyxE',
+      'G2vu44rHxTb1ZqTdjurq7e57YDoSEmb0wmVsMSLjp4RSLHgzqKYItDw2nJFXsWHDKrQ1E1uSvLJrBvDrDh1X',
+    ]),
+    videos: [],
   },
 ]
 
-/** Showreel: the project gameplay videos plus dedicated animation reels. */
-export const showreel: Video[] = [
-  ...projects.flatMap((p) => p.videos),
-  {
-    title: '2D animation demo',
-    category: '2D Animation',
-    src: '',
-    poster: '',
-    suggestedPath: 'videos/animation/2d-animation-reel.mp4',
-  },
-  {
-    title: '3D animation demo',
-    category: '3D Animation',
-    src: '',
-    poster: '',
-    suggestedPath: 'videos/animation/3d-animation-reel.mp4',
-  },
-  {
-    title: 'FX / VFX showcase',
-    category: 'FX / VFX',
-    src: '',
-    poster: '',
-    suggestedPath: 'videos/vfx/fx-vfx-reel.mp4',
-  },
-  {
-    title: 'Game UI animations',
-    category: 'UI Animation',
-    src: '',
-    poster: '',
-    suggestedPath: 'videos/animation/ui-animation-reel.mp4',
-  },
-]
 
 export const skills = [
   {
@@ -288,21 +315,55 @@ export const skills = [
   },
 ]
 
-export const experience = {
-  company: 'ARTH-i SOFT PVT. LTD.',
-  roles: [
-    {
-      role: 'Unity Developer',
-      duration: '1 year',
-      // Add dates when you want, e.g. '2025 — Present'
-      dates: '',
-      summary: 'Unity game development, gameplay implementation and game UI integration.',
-    },
-    {
-      role: 'Unity Animator / FX-VFX Animator',
-      duration: '2.5 years',
-      dates: '',
-      summary: '2D & 3D animation, character and UI animation, and FX/VFX in Unity.',
-    },
-  ],
-}
+// Companies, most recent first.
+export const experience = [
+  {
+    company: 'ARTH-i SOFT PVT. LTD.',
+    roles: [
+      {
+        role: 'Unity Developer',
+        duration: '1 year',
+        // Add dates when you want, e.g. '2025 — Present'
+        dates: '',
+        summary: 'Unity game development, gameplay implementation and game UI integration.',
+      },
+      {
+        role: 'Unity Animator / FX-VFX Animator',
+        duration: '2.5 years',
+        dates: '',
+        summary: '2D & 3D animation, character and UI animation, and FX/VFX in Unity.',
+      },
+    ],
+  },
+  {
+    company: 'Qtonz Infosoft PVT. LTD.',
+    roles: [
+      {
+        role: 'Unity Animator / FX-VFX Animator',
+        duration: '2 years',
+        dates: 'Dec 2019 — May 2022',
+        summary: '2D & 3D animation, character and UI animation, and FX/VFX in Unity.',
+      },
+    ],
+  },
+]
+
+// From the resume, newest first.
+export const education = [
+  {
+    degree: 'MCA',
+    name: 'Master of Computer Applications',
+    institution: 'Gujarat Technological University',
+    year: 'March 2019',
+    score: 'CGPA 8.09',
+    note: '',
+  },
+  {
+    degree: 'BCA',
+    name: 'Bachelor of Computer Applications',
+    institution: 'Saurashtra University',
+    year: 'March 2018',
+    score: '71.58%',
+    note: '',
+  },
+]

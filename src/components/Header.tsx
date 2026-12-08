@@ -5,10 +5,10 @@ import { Icon } from './ui'
 export const navLinks = [
   { href: '#about', label: 'About' },
   { href: '#work', label: 'Work' },
-  { href: '#showreel', label: 'Showreel' },
   { href: '#gallery', label: 'Gallery' },
   { href: '#skills', label: 'Skills' },
   { href: '#experience', label: 'Experience' },
+  { href: '#education', label: 'Education' },
 ]
 
 export function Header() {

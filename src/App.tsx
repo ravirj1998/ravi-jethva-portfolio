@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { Header } from './components/Header'
 import { Hero } from './components/Hero'
 import { Projects } from './components/Projects'
-import { About, Contact, Experience, Footer, Gallery, Showreel, Skills } from './components/Sections'
+import { About, Contact, Education, Experience, Gallery, Skills } from './components/Sections'
 
 export default function App() {
   // Content renders after load, so jump to a #section link once it exists.
@@ -23,13 +23,12 @@ export default function App() {
         <Hero />
         <About />
         <Projects />
-        <Showreel />
         <Gallery />
         <Skills />
         <Experience />
+        <Education />
         <Contact />
       </main>
-      <Footer />
     </>
   )
 }

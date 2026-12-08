@@ -12,8 +12,8 @@ export function Projects() {
     <Section
       id="work"
       eyebrow="Selected projects"
-      title="Published mobile games I’ve worked on."
-      intro="Three titles live on Google Play. Open a project for its screenshots, gameplay video and store page."
+      title="Published mobile games and apps I’ve worked on."
+      intro="Five titles live on Google Play. Open a project for its screenshots and store page."
     >
       <div className="space-y-20 md:space-y-28">
         {projects.map((p, i) => (
@@ -247,14 +247,16 @@ function ProjectModal({ project: p, onClose }: { project: Project | null; onClos
                 </div>
               </div>
 
-              <div>
-                <h4 className="mb-4 font-display text-lg font-semibold text-ink">Gameplay video</h4>
-                <div className="grid gap-4 sm:grid-cols-2">
-                  {p.videos.map((v) => (
-                    <VideoCard key={v.title} video={v} onPlay={() => setVideo(v)} />
-                  ))}
+              {p.videos.length > 0 && (
+                <div>
+                  <h4 className="mb-4 font-display text-lg font-semibold text-ink">Gameplay video</h4>
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    {p.videos.map((v) => (
+                      <VideoCard key={v.title} video={v} onPlay={() => setVideo(v)} />
+                    ))}
+                  </div>
                 </div>
-              </div>
+              )}
 
               <div>
                 <h4 className="mb-4 font-display text-lg font-semibold text-ink">Screenshots</h4>

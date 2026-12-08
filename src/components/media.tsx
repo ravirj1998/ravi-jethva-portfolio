@@ -170,14 +170,17 @@ function Lightbox({
 export function VideoCard({ video, onPlay }: { video: Video; onPlay: () => void }) {
   const thumb = video.poster ? asset(video.poster) : video.src && isEmbed(video.src) ? embedThumb(video.src) : ''
   const ready = Boolean(video.src)
+  const portrait = video.orientation === 'portrait'
   return (
     <button
       type="button"
       onClick={onPlay}
       aria-label={ready ? `Play video: ${video.title}` : `Video placeholder: ${video.title}`}
-      className="group block w-full text-left"
+      className={`group block w-full text-left ${portrait ? 'mx-auto max-w-[240px]' : ''}`}
     >
-      <div className="relative aspect-video overflow-hidden rounded-2xl border border-line bg-mist">
+      <div
+        className={`relative overflow-hidden rounded-2xl border border-line bg-mist ${portrait ? 'aspect-[9/20]' : 'aspect-video'}`}
+      >
         {thumb ? (
           <img src={thumb} alt="" loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.02]" />
         ) : ready && !isEmbed(video.src) ? (
@@ -219,7 +222,13 @@ export function VideoPlayer({ video, onClose }: { video: Video | null; onClose: 
             </p>
             <CloseButton onClick={onClose} light />
           </div>
-          <div className="aspect-video max-h-[calc(100dvh-110px)] w-full overflow-hidden rounded-2xl bg-black">
+          <div
+            className={`overflow-hidden rounded-2xl bg-black ${
+              video.orientation === 'portrait'
+                ? 'mx-auto aspect-[9/20] h-[calc(100dvh-110px)] max-w-full'
+                : 'aspect-video max-h-[calc(100dvh-110px)] w-full'
+            }`}
+          >
             {!video.src ? (
               <div className="grid h-full place-items-center p-6 text-center text-white">
                 <div>
